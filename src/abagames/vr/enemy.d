@@ -46,11 +46,8 @@ public class Enemy: Actor {
   EnemyState _state;
   bool damaged;
 
-  public static this() {
-    rand = new Rand;
-  }
-
   public static void setRandSeed(long seed) {
+    if (rand is null) rand = new Rand;
     rand.setSeed(seed);
   }
 
@@ -200,7 +197,7 @@ public class EnemyBit {
 
   public this() {
     pos = new Vector;
-    foreach (inout Vector bp; bitPos)
+    foreach (ref Vector bp; bitPos)
       bp = new Vector;
   }
 
@@ -422,7 +419,7 @@ public class EnemyState {
     pos = new Vector;
     ppos = new Vector;
     vel = new Vector;
-    foreach (inout EnemyBit eb; enemyBit)
+    foreach (ref EnemyBit eb; enemyBit)
       eb = new EnemyBit;
   }
 
@@ -431,11 +428,11 @@ public class EnemyState {
     this.appType = appType;
     bool validPos = false;
     for (int i = 0 ; i < 8 ; i++) {
-      switch (appType) {
+      switch (appType) { default: break;
       case AppearanceType.TOP:
       case AppearanceType.TOP_LEFT:
       case AppearanceType.TOP_RIGHT:
-        switch (appType) {
+        switch (appType) { default: break;
         case AppearanceType.TOP:
           pos.x = rand.nextSignedFloat(field.size.x);
           break;
@@ -682,7 +679,7 @@ public class EG1Spec: EnemySpec {
     return true;
   }
 
-  public bool move(EnemyState es) {
+  public override bool move(EnemyState es) {
     super.move(es);
     es.pos.x += sin(es.deg) * es.speed;
     es.pos.y += cos(es.deg) * es.speed;
@@ -697,7 +694,7 @@ public class EG1Spec: EnemySpec {
       es.pos.x += sin(es.deg) * es.speed * 2;
       es.pos.y += cos(es.deg) * es.speed * 2;
     }
-    switch (es.state) {
+    switch (es.state) { default: break;
     case MoveState.MOVING:
       es.speed += (maxSpeed - es.speed) * accel;
       es.cnt--;
@@ -741,7 +738,7 @@ public class EG2Spec: EnemySpec {
     return true;
   }
 
-  public bool move(EnemyState es) {
+  public override bool move(EnemyState es) {
     super.move(es);
     es.pos.x += sin(es.deg) * speed;
     es.pos.y += cos(es.deg) * speed;
@@ -778,7 +775,7 @@ public class EB1Spec: EnemySpec {
   public this(BulletActorPool bullets, Field field, Ship ship) {
     super(bullets, field, ship, EnemyType.BLOCK,
           BitmapShape.ground, 12, 2, AnimationType.BACKANDFORTH, 30, 18);
-    foreach (inout EnemyBitSpec bs; bitSpec)
+    foreach (ref EnemyBitSpec bs; bitSpec)
       bs = new EnemyBitSpec;
   }
 
@@ -800,7 +797,7 @@ public class EB1Spec: EnemySpec {
     }
   }
 
-  public bool move(EnemyState es) {
+  public override bool move(EnemyState es) {
     super.move(es);
     es.pos.y -= field.lastScrollY;
     if  (es.pos.y <= -field.outerSize.y)
@@ -808,7 +805,7 @@ public class EB1Spec: EnemySpec {
     return true;
   }
 
-  public void destroyed(EnemyState es, Shot shot, ExplosionPool explosions, ParticlePool particles) {
+  public override void destroyed(EnemyState es, Shot shot, ExplosionPool explosions, ParticlePool particles) {
     Explosion ep = explosions.getInstance();
     if (ep)
       ep.set(es.pos, 0, 0, 30, 3);
@@ -852,7 +849,7 @@ public class EA1Spec: EnemySpec {
     return true;
   }
 
-  public bool move(EnemyState es) {
+  public override bool move(EnemyState es) {
     super.move(es);
     es.pos.x += es.vel.x;
     es.pos.y += es.vel.y;
@@ -862,7 +859,7 @@ public class EA1Spec: EnemySpec {
       es.pos.y -= field.lastScrollY * SKY_SCROLL_RATIO;
     if  (!field.checkInOuterField(es.pos))
       return false;
-    switch (es.state) {
+    switch (es.state) { default: break;
     case MoveState.APPROACHING:
       if (fabs(es.pos.x - ship.pos.x) < 4.4f) {
         es.state = MoveState.SEPARATION;

@@ -6,7 +6,8 @@
 module abagames.util.sdl.screen3d;
 
 private import std.string;
-private import SDL;
+private import std.conv;
+private import bindbc.sdl;
 private import opengl;
 private import abagames.util.vector;
 private import abagames.util.sdl.screen;
@@ -18,11 +19,19 @@ private import abagames.util.sdl.sdlexception;
 public class Screen3D: Screen, SizableScreen {
  private:
   static float _brightness = 1;
-  float _farPlane = 1000;
-  float _nearPlane = 0.1;
-  int _width = 640;
-  int _height = 480;
-  bool _windowMode = false;
+  static float _farPlane = 1000;
+  static float _nearPlane = 0.1;
+  static int _width = 640;
+  static int _height = 480;
+  static int screenWidth = 640;
+  static int screenHeight = 480;
+  static int screenStartX = 0;
+  static int screenStartY = 0;
+  static string _name = "";
+  static bool _windowMode = false;
+  static SDL_Window* _window;
+  static SDL_GLContext context;
+  uint _videoFlags;
 
   protected abstract void init();
   protected abstract void close();
@@ -31,29 +40,56 @@ public class Screen3D: Screen, SizableScreen {
     // Initialize SDL.
     if (SDL_Init(SDL_INIT_VIDEO) < 0) {
       throw new SDLInitFailedException(
-        "Unable to initialize SDL: " ~ std.string.toString(SDL_GetError()));
+        "Unable to initialize SDL: " ~ to!string(SDL_GetError()));
     }
     // Create an OpenGL screen.
-    Uint32 videoFlags;
     if (_windowMode) {
-      videoFlags = SDL_OPENGL | SDL_RESIZABLE;
+      _videoFlags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE;
     } else {
-      videoFlags = SDL_OPENGL | SDL_FULLSCREEN;
-    } 
-    if (SDL_SetVideoMode(_width, _height, 0, videoFlags) == null) {
-      throw new SDLInitFailedException
-        ("Unable to create SDL screen: " ~ std.string.toString(SDL_GetError()));
+      _videoFlags = SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN;
     }
-    glViewport(0, 0, width, height);
+    _window = SDL_CreateWindow(std.string.toStringz(_name), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, screenWidth, screenHeight, _videoFlags);
+    if (_window == null) {
+      throw new SDLInitFailedException
+        ("Unable to create SDL screen: " ~ to!string(SDL_GetError()));
+    }
+    context = SDL_GL_CreateContext(_window);
+    if (context == null) {
+      SDL_DestroyWindow(_window);
+      _window = null;
+      throw new SDLInitFailedException
+        ("Unable to create OpenGL context: " ~ to!string(SDL_GetError()));
+    }
+    SDL_GetWindowSize(_window, &screenWidth, &screenHeight);
+    glViewport(screenStartX, screenStartY, screenWidth, screenHeight);
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    resized(_width, _height);
+    resized(screenWidth, screenHeight);
     SDL_ShowCursor(SDL_DISABLE);
     init();
   }
 
   // Reset a viewport when the screen is resized.
   public void screenResized() {
-    glViewport(0, 0, _width, _height);
+      static if (SDL_VERSION_ATLEAST(2, 0, 1)) {
+          SDL_version linked;
+          SDL_GetVersion(&linked);
+          if (SDL_version(linked.major, linked.minor, linked.patch) >= SDL_version(2, 0, 1)) {
+              int glwidth, glheight;
+              SDL_GL_GetDrawableSize(_window, &glwidth, &glheight);
+              if ((cast(float)(glwidth)) / _width <= (cast(float)(glheight)) / _height) {
+                  screenStartX = 0;
+                  screenWidth = glwidth;
+                  screenHeight = (glwidth * _height) / _width;
+                  screenStartY = (glheight - screenHeight) / 2;
+              } else {
+                  screenStartY = 0;
+                  screenHeight = glheight;
+                  screenWidth = (glheight * _width) / _height;
+                  screenStartX = (glwidth - screenWidth) / 2;
+              }
+          }
+      }
+      glViewport(screenStartX, screenStartY, screenWidth, screenHeight);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     //gluPerspective(45.0f, cast(GLfloat) width / cast(GLfloat) height, nearPlane, farPlane);
@@ -66,19 +102,21 @@ public class Screen3D: Screen, SizableScreen {
   }
 
   public void resized(int w, int h) {
-    _width = w;
-    _height = h;
+    this.screenWidth = w;
+    this.screenHeight = h;
     screenResized();
   }
 
   public void closeSDL() {
     close();
     SDL_ShowCursor(SDL_ENABLE);
+    SDL_GL_DeleteContext(context);
+    SDL_DestroyWindow(_window);
   }
 
   public void flip() {
     handleError();
-    SDL_GL_SwapBuffers();
+    SDL_GL_SwapWindow(_window);
   }
 
   public void clear() {
@@ -90,11 +128,13 @@ public class Screen3D: Screen, SizableScreen {
     if (error == GL_NO_ERROR)
       return;
     closeSDL();
-    throw new Exception("OpenGL error(" ~ std.string.toString(error) ~ ")");
+    throw new Exception("OpenGL error(" ~ to!string(error) ~ ")");
   }
 
-  protected void setCaption(char[] name) {
-    SDL_WM_SetCaption(std.string.toStringz(name), null);
+  protected void setCaption(string name) {
+    if (_window != null) {
+      SDL_SetWindowTitle(_window, std.string.toStringz(name));
+    }
   }
 
   public bool windowMode(bool v) {

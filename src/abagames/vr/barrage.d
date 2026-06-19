@@ -23,24 +23,27 @@ private import abagames.vr.shape;
  */
 public class BarrageManager {
  private:
-  static BulletMLParserTinyXML *parser[char[]][char[]];
-  static const char[] BARRAGE_DIR_NAME = "barrage";
+  static BulletMLParserTinyXML *[string][string] parser;
+  static const string BARRAGE_DIR_NAME = "barrage";
 
   public static void load() {
-    char[][] dirs = listdir(BARRAGE_DIR_NAME);
-    foreach (char[] dirName; dirs) {
-      char[][] files = listdir(BARRAGE_DIR_NAME ~ "/" ~ dirName);
-      foreach (char[] fileName; files) {
-        if (getExt(fileName) != "xml")
+    auto dirs = dirEntries(BARRAGE_DIR_NAME, SpanMode.shallow);
+    foreach (string fullDirName; dirs) {
+      string dirName = baseName(fullDirName);
+      auto files = dirEntries(fullDirName, SpanMode.shallow);
+      parser[dirName] = null;
+      foreach (string fullFileName; files) {
+        string fileName = baseName(fullFileName);
+        if (extension(fileName) != ".xml")
           continue;
         parser[dirName][fileName] = getInstance(dirName, fileName);
       }
     }
   }
 
-  public static BulletMLParserTinyXML* getInstance(char[] dirName, char[] fileName) {
-    if (!parser[dirName][fileName]) {
-      char[] barrageName = dirName ~ "/" ~ fileName;
+  public static BulletMLParserTinyXML* getInstance(string dirName, string fileName) {
+    if (dirName !in parser || fileName !in parser[dirName]) {
+      string barrageName = dirName ~ "/" ~ fileName;
       Logger.info("Loading BulletML: " ~ barrageName);
       parser[dirName][fileName] = 
         BulletMLParserTinyXML_new(std.string.toStringz(BARRAGE_DIR_NAME ~ "/" ~ barrageName));
@@ -49,8 +52,8 @@ public class BarrageManager {
     return parser[dirName][fileName];
   }
 
-  public static BulletMLParserTinyXML*[] getInstanceList(char[] dirName) {
-    BulletMLParserTinyXML *pl[];
+  public static BulletMLParserTinyXML*[] getInstanceList(string dirName) {
+    BulletMLParserTinyXML *[] pl;
     foreach (BulletMLParserTinyXML *p; parser[dirName]) {
       pl ~= p;
     }
@@ -58,7 +61,7 @@ public class BarrageManager {
   }
 
   public static void unload() {
-    foreach (BulletMLParserTinyXML *pa[char[]]; parser) {
+    foreach (BulletMLParserTinyXML *[string] pa; parser) {
       foreach (BulletMLParserTinyXML *p; pa) {
         BulletMLParserTinyXML_delete(p);
       }

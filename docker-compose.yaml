@@ -1,0 +1,8 @@
+services:
+  debian-trixie:
+    image: debian:trixie
+    container_name: debian-trixie
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./:/val-and-rick

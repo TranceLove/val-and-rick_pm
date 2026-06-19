@@ -29,11 +29,8 @@ public class Particle: LuminousActor {
   float lumAlp;
   int cnt;
 
-  public static this() {
-    rand = new Rand;
-  }
-
   public static void setRandSeed(long seed) {
+    if (rand is null) rand = new Rand;
     rand.setSeed(seed);
   }
 

@@ -18,18 +18,15 @@ private import abagames.util.sdl.luminous;
  */
 public class Screen: Screen3D {
  private:
-  const char[] CAPTION = "Val & Rick";
+  const string CAPTION = "Val & Rick";
   static Rand rand;
   LuminousScreen luminousScreen;
   float _luminosity = 0;
   int screenShakeCnt;
   float screenShakeIntense;
 
-  public static this() {
-    rand = new Rand;
-  }
-
   public static void setRandSeed(long seed) {
+    if (rand is null) rand = new Rand;
     rand.setSeed(seed);
   }
 
@@ -77,7 +74,7 @@ public class Screen: Screen3D {
       luminousScreen.draw();
   }
 
-  public void resized(int width, int height) {
+  public override void resized(int width, int height) {
     if (luminousScreen)
       luminousScreen.resized(width, height);
     super.resized(width, height);
@@ -111,10 +108,10 @@ public class Screen: Screen3D {
     if (screenShakeCnt > 0) {
       float mx = rand.nextSignedFloat(screenShakeIntense * (screenShakeCnt + 4));
       float my = rand.nextSignedFloat(screenShakeIntense * (screenShakeCnt + 4));
-      ex += mx;
-      ey += my;
-      lx += mx;
-      ly += my;
+      ex += cast(int) mx;
+      ey += cast(int) my;
+      lx += cast(int) mx;
+      ly += cast(int) my;
     }
     gluLookAt(ex, ey, ez, lx, ly, lz, 0, 1, 0);
   }

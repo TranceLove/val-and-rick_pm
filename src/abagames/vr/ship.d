@@ -109,7 +109,7 @@ public class Ship: BulletTarget {
 
   public void setShots(ShotPool shots) {
     this.shots = shots;
-    foreach (inout ShipShadow ss; shadow)
+    foreach (ref ShipShadow ss; shadow)
       ss = new ShipShadow(_shape, shots);
   }
 
@@ -247,9 +247,10 @@ public class Ship: BulletTarget {
       sightRange += (SIGHT_RANGE_BASE - sightRange) * 0.1f;
     }
     if (!_airMode && field.getBlock(_pos.x, _pos.y) >= 0) {
-      if (!onBlock)
-        if (cnt <= 0)
-          onBlock = true;
+      if (!onBlock) {
+        if (cnt <= 0) {
+            onBlock = true;
+        }
         else {
           if (field.checkInField(_pos.x, _pos.y - field.lastScrollY)) {
             _pos.x = px;
@@ -258,6 +259,7 @@ public class Ship: BulletTarget {
             destroyed();
           }
         }
+      }
     } else {
       onBlock = false;
     }
@@ -315,7 +317,7 @@ public class Ship: BulletTarget {
           s.set(_pos, deg);
         fireCnt = FIRE_INTERVAL;
         float td;
-        switch (fireSprCnt % 2) {
+        switch (fireSprCnt % 2) { default: break;
         case 0:
           td = fireSprDeg * (fireSprCnt / 2 % 4 + 1) * 0.2f;
           fireEvenShadow = true;

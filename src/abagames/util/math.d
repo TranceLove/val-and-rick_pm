@@ -13,7 +13,7 @@ private import std.math;
 public class Math {
  private:
 
-  public static void normalizeDeg(inout float d) {
+  public static void normalizeDeg(ref float d) {
     if (d < -PI)
       d = PI * 2 - (-d % (PI * 2));
     d = (d + PI) % (PI * 2) - PI;

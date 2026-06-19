@@ -96,7 +96,7 @@ public class Letter {
     return idx;
   }
 
-  public static void drawString(char[] str, float lx, float y, float s,
+  public static void drawString(string str, float lx, float y, float s,
                                 int d = Direction.TO_RIGHT, int cl = 0,
                                 bool rev = false, float od = 0) {
     lx += LETTER_WIDTH * s / 2;
@@ -104,7 +104,7 @@ public class Letter {
     float x = lx;
     int idx;
     float ld;
-    switch (d) {
+    switch (d) { default: break;
     case Direction.TO_RIGHT:
       ld = 0;
       break;
@@ -128,7 +128,7 @@ public class Letter {
           drawLetter(idx, x, y, s, ld, cl);
       }
       if (od == 0) {
-        switch(d) {
+        switch(d) { default: break;
         case Direction.TO_RIGHT:
           x += s * LETTER_WIDTH;
           break;
@@ -156,7 +156,7 @@ public class Letter {
     int n = num;
     float x = lx;
     float ld;
-    switch (d) {
+    switch (d) { default: break;
     case Direction.TO_RIGHT:
       ld = 0;
       break;
@@ -173,7 +173,7 @@ public class Letter {
     int digit = dg;
     for (;;) {
       drawLetter(n % 10, x, y, s, ld, cl);
-      switch(d) {
+      switch(d) { default: break;
       case Direction.TO_RIGHT:
         x -= s * LETTER_WIDTH;
         break;
@@ -230,7 +230,7 @@ public class Letter {
         n /= 6;
       }
       if ((i & 1) == 1 || i == 0) {
-        switch (i) {
+        switch (i) { default: break;
         case 3:
           drawLetter(41, x + s * 1.16f, y, s, Direction.TO_RIGHT, st);
           break;

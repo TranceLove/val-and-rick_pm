@@ -45,7 +45,7 @@ public class StageManager {
     this.bullets = bullets;
     rand = new Rand;
     zakoApp = new ZakoAppearance[2];
-    foreach (inout ZakoAppearance za; zakoApp)
+    foreach (ref ZakoAppearance za; zakoApp)
       za = new ZakoAppearance;
   }
 
@@ -108,7 +108,7 @@ public class StageManager {
     if (apn > 10)
       apn = 10;
     zakoApp[1].set(null, 0, null, null);
-    switch (rand.nextInt(apn)) {
+    switch (rand.nextInt(apn)) { default: break;
     case 0:
     case 1:
     case 2:
@@ -152,7 +152,7 @@ public class StageManager {
       eb1Spec.bitNum = 1;
     float br = rank / eb1Spec.bitNum;
     int type;
-    switch (rand.nextInt(4)) {
+    switch (rand.nextInt(4)) { default: break;
     case 0:
     case 1:
       type = 0;
@@ -168,7 +168,7 @@ public class StageManager {
     float radInc = 0.5f + rand.nextFloat(0.25f);
     float ad = PI * 2;
     float a, av, dv, s, sv;
-    switch (type) {
+    switch (type) { default: break;
     case 0:
       if (rand.nextInt(5) == 0)
         ad = PI / 2 + rand.nextFloat(PI / 2);
@@ -195,7 +195,7 @@ public class StageManager {
       ebs.moveType = type;
       ebs.radiusBase = rad;
       float sr;
-      switch (type) {
+      switch (type) { default: break;
       case 0:
         ebs.alignDeg = ad;
         ebs.num = 4 + rand.nextInt(6);
@@ -267,7 +267,7 @@ public class StageManager {
       BulletMLParserTinyXML*[] ps = BarrageManager.getInstanceList("morph");
       while (morphRank > 1) {
         morphRank /= 3;
-        int pi = rand.nextInt(ps.length);
+        int pi = rand.nextInt(cast(int)ps.length);
         float mr = morphRank;
         if (mr > 0.75f)
           mr = 0.75f + rand.nextFloat(0.25f);
@@ -313,7 +313,7 @@ public class ZakoAppearance {
       BulletMLParserTinyXML*[] ps = BarrageManager.getInstanceList("morph");
       while (morphRank > 1) {
         morphRank /= 3;
-        int pi = rand.nextInt(ps.length);
+        int pi = rand.nextInt(cast(int)ps.length);
         float mr = morphRank;
         if (mr > 0.75f)
           mr = 0.75f + rand.nextFloat(0.25f);

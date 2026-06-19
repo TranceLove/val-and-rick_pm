@@ -1,26 +1,20 @@
-version (Win32) {
-	private import std.c.windows.windows;
-	extern(Windows):
-}
-version (linux) {
-	extern(C):
-}
+extern(System):
 
-alias uint GLenum;
-alias ubyte GLboolean;
-alias uint GLbitfield;
-alias byte GLbyte;
-alias short GLshort;
-alias int GLint;
-alias int GLsizei;
-alias ubyte GLubyte;
-alias ushort GLushort;
-alias uint GLuint;
-alias float GLfloat;
-alias float GLclampf;
-alias double GLdouble;
-alias double GLclampd;
-alias void GLvoid;
+alias GLenum = uint;
+alias GLboolean = ubyte;
+alias GLbitfield = uint;
+alias GLbyte = byte;
+alias GLshort = short;
+alias GLint = int;
+alias GLsizei = int;
+alias GLubyte = ubyte;
+alias GLushort = ushort;
+alias GLuint = uint;
+alias GLfloat = float;
+alias GLclampf = float;
+alias GLdouble = double;
+alias GLclampd = double;
+alias GLvoid = void;
 
 /*************************************************************/
 
@@ -165,6 +159,7 @@ const uint GL_2_BYTES                    = 0x1407;
 const uint GL_3_BYTES                    = 0x1408;
 const uint GL_4_BYTES                    = 0x1409;
 const uint GL_DOUBLE                     = 0x140A;
+const uint GL_UNSIGNED_INT_8_8_8_8_REV   = 0x8367;
 
 /* DepthFunction */
 /*      GL_NEVER */
@@ -1116,7 +1111,7 @@ const uint GL_TEXTURE_COMPONENTS = GL_TEXTURE_INTERNAL_FORMAT;
 /*************************************************************/
 
 void /*APIENTRY*/glAccum (GLenum op, GLfloat value);
-void /*APIENTRY*/glAlphaFunc (GLenum func, GLclampf ref);
+void /*APIENTRY*/glAlphaFunc (GLenum func, GLclampf ref_);
 GLboolean /*APIENTRY*/glAreTexturesResident (GLsizei n, GLuint *textures, GLboolean *residences);
 void /*APIENTRY*/glArrayElement (GLint i);
 void /*APIENTRY*/glBegin (GLenum mode);
@@ -1369,7 +1364,7 @@ void /*APIENTRY*/glScalef (GLfloat x, GLfloat y, GLfloat z);
 void /*APIENTRY*/glScissor (GLint x, GLint y, GLsizei width, GLsizei height);
 void /*APIENTRY*/glSelectBuffer (GLsizei size, GLuint *buffer);
 void /*APIENTRY*/glShadeModel (GLenum mode);
-void /*APIENTRY*/glStencilFunc (GLenum func, GLint ref, GLuint mask);
+void /*APIENTRY*/glStencilFunc (GLenum func, GLint ref_, GLuint mask);
 void /*APIENTRY*/glStencilMask (GLuint mask);
 void /*APIENTRY*/glStencilOp (GLenum fail, GLenum zfail, GLenum zpass);
 void /*APIENTRY*/glTexCoord1d (GLdouble s);
@@ -1454,35 +1449,30 @@ void /*APIENTRY*/glViewport (GLint x, GLint y, GLsizei width, GLsizei height);
 
 
 /* EXT_vertex_array */
-typedef void (* PFNGLARRAYELEMENTEXTPROC) (GLint i);
-typedef void (* PFNGLDRAWARRAYSEXTPROC) (GLenum mode, GLint first, GLsizei count);
-typedef void (* PFNGLVERTEXPOINTEREXTPROC) (GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
-typedef void (* PFNGLNORMALPOINTEREXTPROC) (GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
-typedef void (* PFNGLCOLORPOINTEREXTPROC) (GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
-typedef void (* PFNGLINDEXPOINTEREXTPROC) (GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
-typedef void (* PFNGLTEXCOORDPOINTEREXTPROC) (GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
-typedef void (* PFNGLEDGEFLAGPOINTEREXTPROC) (GLsizei stride, GLsizei count, GLboolean *pointer);
-typedef void (* PFNGLGETPOINTERVEXTPROC) (GLenum pname, GLvoid* *params);
-typedef void (* PFNGLARRAYELEMENTARRAYEXTPROC)(GLenum mode, GLsizei count, GLvoid* pi);
+alias PFNGLARRAYELEMENTEXTPROC = void function(GLint i);
+alias PFNGLDRAWARRAYSEXTPROC = void function(GLenum mode, GLint first, GLsizei count);
+alias PFNGLVERTEXPOINTEREXTPROC = void function(GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
+alias PFNGLNORMALPOINTEREXTPROC = void function(GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
+alias PFNGLCOLORPOINTEREXTPROC = void function(GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
+alias PFNGLINDEXPOINTEREXTPROC = void function(GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
+alias PFNGLTEXCOORDPOINTEREXTPROC = void function(GLint size, GLenum type, GLsizei stride, GLsizei count, GLvoid *pointer);
+alias PFNGLEDGEFLAGPOINTEREXTPROC = void function(GLsizei stride, GLsizei count, GLboolean *pointer);
+alias PFNGLGETPOINTERVEXTPROC = void function(GLenum pname, GLvoid* *params);
+alias PFNGLARRAYELEMENTARRAYEXTPROC = void function(GLenum mode, GLsizei count, GLvoid* pi);
 
 /* WIN_draw_range_elements */
-typedef void (* PFNGLDRAWRANGEELEMENTSWINPROC) (GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, GLvoid *indices);
+alias PFNGLDRAWRANGEELEMENTSWINPROC = void function(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, GLvoid *indices);
 
 /* WIN_swap_hint */
-typedef void (* PFNGLADDSWAPHINTRECTWINPROC)  (GLint x, GLint y, GLsizei width, GLsizei height);
+alias PFNGLADDSWAPHINTRECTWINPROC = void function(GLint x, GLint y, GLsizei width, GLsizei height);
 
 /* EXT_paletted_texture */
-typedef void (* PFNGLCOLORTABLEEXTPROC)
-    (GLenum target, GLenum internalFormat, GLsizei width, GLenum format,
-     GLenum type, GLvoid *data);
-typedef void (* PFNGLCOLORSUBTABLEEXTPROC)
-    (GLenum target, GLsizei start, GLsizei count, GLenum format,
-     GLenum type, GLvoid *data);
-typedef void (* PFNGLGETCOLORTABLEEXTPROC)
-    (GLenum target, GLenum format, GLenum type, GLvoid *data);
-typedef void (* PFNGLGETCOLORTABLEPARAMETERIVEXTPROC)
-    (GLenum target, GLenum pname, GLint *params);
-typedef void (* PFNGLGETCOLORTABLEPARAMETERFVEXTPROC)
-    (GLenum target, GLenum pname, GLfloat *params);
+alias PFNGLCOLORTABLEEXTPROC = void function(GLenum target, GLenum internalFormat, GLsizei width, GLenum format,
+    GLenum type, GLvoid *data);
+alias PFNGLCOLORSUBTABLEEXTPROC = void function(GLenum target, GLsizei start, GLsizei count, GLenum format,
+    GLenum type, GLvoid *data);
+alias PFNGLGETCOLORTABLEEXTPROC = void function(GLenum target, GLenum format, GLenum type, GLvoid *data);
+alias PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = void function(GLenum target, GLenum pname, GLint *params);
+alias PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = void function(GLenum target, GLenum pname, GLfloat *params);
 
 //import openglu;

@@ -5,7 +5,8 @@
  */
 module abagames.vr.prefmanager;
 
-private import std.stream;
+private import std.math;
+private import std.stdio;
 private import abagames.util.prefmanager;
 private import abagames.vr.ship;
 
@@ -15,7 +16,7 @@ private import abagames.vr.ship;
 public class PrefManager: abagames.util.prefmanager.PrefManager {
  private:
   static const int VERSION_NUM = 10;
-  static const char[] PREF_FILE = "vr.prf";
+  static const string PREF_FILE = "val-and-rick.prf";
   PrefData _prefData;
 
   public this() {
@@ -23,15 +24,15 @@ public class PrefManager: abagames.util.prefmanager.PrefManager {
   }
 
   public void load() {
-    auto File fd = new File;
+    scope File fd;
     try {
-      int ver;
+      int[1] ver;
       fd.open(PREF_FILE);
-      fd.read(ver);
-      if (ver != VERSION_NUM)
+      fd.rawRead(ver);
+      if (ver[0] != VERSION_NUM)
         throw new Error("Wrong version num");
       _prefData.load(fd);
-    } catch (Object e) {
+    } catch (Exception e) {
       _prefData.init();
     } finally {
       if (fd.isOpen())
@@ -40,11 +41,15 @@ public class PrefManager: abagames.util.prefmanager.PrefManager {
   }
 
   public void save() {
-    auto File fd = new File;
-    fd.create(PREF_FILE);
-    fd.write(VERSION_NUM);
-    _prefData.save(fd);
-    fd.close();
+    scope File fd;
+    try {
+      fd.open(PREF_FILE, "wb");
+      int[1] write_data = [VERSION_NUM];
+      fd.rawWrite(write_data);
+      _prefData.save(fd);
+    } finally {
+      fd.close();
+    }
   }
 
   public PrefData prefData() {
@@ -64,11 +69,15 @@ public class PrefData {
   }
 
   public void load(File fd) {
-    fd.read(_hiDistance);
+    int[1] read_data;
+    fd.rawRead(read_data);
+    _hiDistance = read_data[0];
   }
 
   public void save(File fd) {
-    fd.write(_hiDistance);
+    int i = cast(int) round(_hiDistance);
+    int[1] write_data = [i];
+    fd.rawWrite(write_data);
   }
 
   public void recordResult(float dist) {

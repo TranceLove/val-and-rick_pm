@@ -5,8 +5,9 @@
  */
 module abagames.util.tokenizer;
 
-private import std.stream;
+private import std.stdio;
 private import std.string;
+private import std.conv;
 
 /**
  * Tokenizer.
@@ -14,22 +15,20 @@ private import std.string;
 public class Tokenizer {
  private:
 
-  public static char[][] readFile(char[] fileName, char[] separator) {
-    char[][] result;
-    auto File fd = new File;
-    fd.open(fileName);
+  public static string[] readFile(string fileName, string separator) {
+    string[] result;
+    File fd = File(fileName);
     for (;;) {
-      char[] line = fd.readLine();
+      string line = fd.readln();
       if (!line)
 	break;
-      char[][] spl = split(line, separator);
-      foreach (char[] s; spl) {
-	char[] r = strip(s);
+      string[] spl = split(line, separator);
+      foreach (string s; spl) {
+	string r = strip(s);
 	if (r.length > 0)
 	  result ~= r;
       }
     }
-    fd.close();
     return result;
   }
 }
@@ -40,7 +39,7 @@ public class Tokenizer {
 public class CSVTokenizer {
  private:
 
-  public static char[][] readFile(char[] fileName) {
+  public static string[] readFile(string fileName) {
     return Tokenizer.readFile(fileName, ",");
   }
 }

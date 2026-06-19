@@ -7,7 +7,7 @@ module abagames.vr.gamemanager;
 
 private import std.math;
 private import opengl;
-private import SDL;
+private import bindbc.sdl;
 private import bulletml;
 private import abagames.util.vector;
 private import abagames.util.rand;
@@ -168,26 +168,26 @@ public class GameManager: abagames.util.sdl.gamemanager.GameManager {
   }
 
   public void saveErrorReplay() {
-    if (state == inGameState)
+    if (state !is null && state == inGameState)
       inGameState.saveReplay("error.rpl");
   }
 
   private void saveLastReplay() {
     try {
       inGameState.saveReplay("last.rpl");
-    } catch (Object o) {}
+    } catch (Throwable o) {}
   }
 
   private void loadLastReplay() {
     try {
       inGameState.loadReplay("last.rpl");
-    } catch (Object o) {
+    } catch (Throwable o) {
       inGameState.resetReplay();
     }
   }
 
   public override void move() {
-    if (pad.keys[SDLK_ESCAPE] == SDL_PRESSED) {
+    if (pad.keys[SDL_SCANCODE_ESCAPE] == SDL_PRESSED) {
       if (!escPressed) {
         escPressed = true;
         if (state == inGameState) {
@@ -217,12 +217,6 @@ public class GameManager: abagames.util.sdl.gamemanager.GameManager {
   }
 
   public override void draw() {
-    SDL_Event e = mainLoop.event;
-    if (e.type == SDL_VIDEORESIZE) {
-      SDL_ResizeEvent re = e.resize;
-      if (re.w > 150 && re.h > 100)
-        screen.resized(re.w, re.h);
-    }
     if (screen.startRenderToLuminousScreen()) {
       glPushMatrix();
       screen.setEyepos();
@@ -363,7 +357,7 @@ public class InGameState: GameState {
   }
 
   public override void move() {
-    if (pad.keys[SDLK_p] == SDL_PRESSED) {
+    if (pad.keys[SDL_SCANCODE_P] == SDL_PRESSED) {
       if (!pausePressed) {
         if (pauseCnt <= 0 && !isGameOver)
           pauseCnt = 1;
@@ -466,11 +460,11 @@ public class InGameState: GameState {
     distance += dist;
   }
 
-  public void saveReplay(char[] fileName) {
+  public void saveReplay(string fileName) {
     _replayData.save(fileName);
   }
 
-  public void loadReplay(char[] fileName) {
+  public void loadReplay(string fileName) {
     _replayData = new ReplayData;
     _replayData.load(fileName);
   }

@@ -5,7 +5,7 @@
  */
 module abagames.vr.replay;
 
-private import std.stream;
+private import std.stdio;
 private import abagames.util.sdl.recordableinput;
 private import abagames.util.sdl.pad;
 
@@ -14,29 +14,31 @@ private import abagames.util.sdl.pad;
  */
 public class ReplayData {
  public:
-  static const char[] dir = "replay";
+  static const string dir = "replay";
   static const int VERSION_NUM = 10;
   InputRecord!(PadState) inputRecord;
   long seed;
  private:
 
-  public void save(char[] fileName) {
-    auto File fd = new File;
-    fd.create(dir ~ "/" ~ fileName);
-    fd.write(VERSION_NUM);
-    fd.write(seed);
+  public void save(string fileName) {
+    scope File fd;
+    fd.open(dir ~ "/" ~ fileName, "wb");
+    int[1] write_data_int = [VERSION_NUM];
+    fd.rawWrite(write_data_int);
+    long[1] write_data_long = [seed];
+    fd.rawWrite(write_data_long);
     inputRecord.save(fd);
     fd.close();
   }
 
-  public void load(char[] fileName) {
-    auto File fd = new File;
+  public void load(string fileName) {
+    scope File fd;
     fd.open(dir ~ "/" ~ fileName);
     int ver;
-    fd.read(ver);
+    fd.rawRead((&ver)[0..1]);
     if (ver != VERSION_NUM)
       throw new Error("Wrong version num");
-    fd.read(seed);
+    fd.rawRead((&seed)[0..1]);
     inputRecord = new InputRecord!(PadState);
     inputRecord.load(fd);
     fd.close();

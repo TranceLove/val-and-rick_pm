@@ -28,11 +28,8 @@ public class Bullet {
   BulletMLRunner* runner;
   float _rank;
 
-  public static this() {
-    rand = new Rand;
-  }
-
   public static void setRandSeed(long s) {
+    if (rand is null) rand = new Rand;
     rand.setSeed(s);
   }
 

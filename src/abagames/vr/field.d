@@ -62,7 +62,7 @@ public class Field {
     for (int i = 0; i < 2; i++)
       spacePattern[rand.nextInt(BLOCK_SIZE_X / 4)][rand.nextInt(BLOCK_SIZE_Y / 4)] = 2;
     panelPos = new Vector[SCREEN_BLOCK_SIZE_X * NEXT_BLOCK_AREA_SIZE];
-    foreach (inout Vector pp; panelPos)
+    foreach (ref Vector pp; panelPos)
       pp = new Vector;
   }
 
@@ -302,7 +302,7 @@ public class Field {
 
   private void addGround(int type) {
     int cx;
-    switch (type) {
+    switch (type) { default: break;
     case 0:
       cx = rand.nextInt(cast(int) (BLOCK_SIZE_X * 0.4f)) + cast(int) (BLOCK_SIZE_X * 0.1f);
       break;
