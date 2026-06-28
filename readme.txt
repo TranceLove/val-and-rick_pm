@@ -1,106 +1,106 @@
 Val & Rick  readme.txt
-for Windows98/2000/XP(�vOpenGL)
+for Windows98/2000/XP(要OpenGL)
 ver. 0.1 alpha
 (C) Kenta Cho
 
-�n���삯����ѓG��r�ł���B
-�܂��A���t�@�łȂ̂ł��낢���ڂɌ��Ă��������AVal & Rick�B
+地を駆け空を飛び敵を殲滅せよ。
+まだアルファ版なのでいろいろ大目に見てください、Val & Rick。
 
 
-�� �C���X�g�[�����@
+○ インストール方法
 
-vr0_1a.zip��K���ȃt�H���_�ɓW�J���Ă��������B
-���̌�A'vr.exe'�����s���Ă��������B
-
-
-�� ������@
-
-- ���@�̈ړ�            ���L�[, �e���L�[, [WASD] / �W���C�X�e�b�N
-
-- �V���b�g              [Z][��Ctrl][.]             / �g���K1, 4, 5, 8
-
-�������ςȂ��ŘA�˂���܂��B
-
-- �u���X�^�[ / �����Œ� [X][��Alt][��Shift][/]     / �g���K2, 3, 6, 7
-
-�u���X�^�[�͎��@����̏Ə��Ɍ������Ĕ�сA�G��j�󂵂܂��B
-��ɕ��V�嗤��̓G�̔j��Ɏg���܂��B
-
-- �|�[�Y            [P]
+vr0_1a.zipを適当なフォルダに展開してください。
+その後、'vr.exe'を実行してください。
 
 
-�� �V�ѕ�
+○ 操作方法
 
-�^�C�g����ʂŃV���b�g�L�[�������ƃQ�[�����J�n���܂��B
-�G�X�P�[�v�L�[�������ƃQ�[�����I�����܂��B
+- 自機の移動            矢印キー, テンキー, [WASD] / ジョイステック
 
-���@(Val)�𑀍삵�G��j�󂵁A��ʏ���ւł��邾���i��ł��������B
-�G��j�󂷂�ƃN���X�^������ɓ���邱�Ƃ��ł��܂��B
-�N���X�^������萔�ɂȂ�ƗF�R�@(Rick)���o�����܂��B
-�F�R�@�ƍ��̂���ƃN���X�^�����s����܂ł̊ԋ���Ԃ��Ƃ��ł��܂��B
-�G�e�ɂ�����Ȃ��悤�ɂ��āA�������҂��܂��傤�B
+- ショット              [Z][左Ctrl][.]             / トリガ1, 4, 5, 8
 
-���@�����ׂĔj�󂳂��ƃQ�[���I�[�o�[�ł��B
+押しっぱなしで連射されます。
 
+- ブラスター / 方向固定 [X][左Alt][左Shift][/]     / トリガ2, 3, 6, 7
 
-�� �I�v�V����
+ブラスターは自機上方の照準に向かって飛び、敵を破壊します。
+主に浮遊大陸上の敵の破壊に使います。
 
-�ȉ��̃I�v�V�������w��ł��܂��B
-
- -brightness n  ��ʂ̖��邳���w�肵�܂��B(n = 0 - 100, �f�t�H���g100)
- -luminosity n  �����G�t�F�N�g�̋������w�肵�܂��B(n = 0 - 100, �f�t�H���g0)
- -res x y       ��ʂ̉𑜓x��(x, y)�ɂ��܂��B
- -nosound       �����o�͂��܂���B
- -window        �E�B���h�E���[�h�ŋN�����܂��B
- -reverse       �V���b�g�ƃu���X�^�[�̃L�[�����ւ��܂��B
+- ポーズ            [P]
 
 
-�� ���ӌ��A�����z
+○ 遊び方
 
-�R�����g�Ȃǂ́Acs8k-cyu@asahi-net.or.jp �܂ł��肢���܂��B
+タイトル画面でショットキーを押すとゲームを開始します。
+エスケープキーを押すとゲームを終了します。
+
+自機(Val)を操作し敵を破壊し、画面上方へできるだけ進んでください。
+敵を破壊するとクリスタルを手に入れることができます。
+クリスタルが一定数になると友軍機(Rick)が出現します。
+友軍機と合体するとクリスタルが尽きるまでの間空を飛ぶことができます。
+敵弾にあたらないようにして、距離を稼ぎましょう。
+
+自機がすべて破壊されるとゲームオーバーです。
 
 
-�� �ӎ�
+○ オプション
 
-2ch�Q�[������Z�p�V���[�e�B���O�Q�[������Z�p�����X��
-631���ق��쐬�̃r�b�g�}�b�v�𗘗p���Ă��܂��B
+以下のオプションが指定できます。
 
-Val & Rick��D����(ver. 0.118)�ŏ�����Ă��܂��B
- �v���O���~���O����D
+ -brightness n  画面の明るさを指定します。(n = 0 - 100, デフォルト100)
+ -luminosity n  発光エフェクトの強さを指定します。(n = 0 - 100, デフォルト0)
+ -res x y       画面の解像度を(x, y)にします。
+ -nosound       音を出力しません。
+ -window        ウィンドウモードで起動します。
+ -reverse       ショットとブラスターのキーを入れ替えます。
+
+
+○ ご意見、ご感想
+
+コメントなどは、cs8k-cyu@asahi-net.or.jp までお願いします。
+
+
+○ 謝辞
+
+2chゲーム製作技術板シューティングゲーム製作技術総合スレ
+631氏ほか作成のビットマップを利用しています。
+
+Val & RickはD言語(ver. 0.118)で書かれています。
+ プログラミング言語D
  http://www.kmonos.net/alang/d/
 
-BulletML�t�@�C���̃p�[�X��libBulletML�𗘗p���Ă��܂��B
+BulletMLファイルのパースにlibBulletMLを利用しています。
  libBulletML
  http://shinh.skr.jp/libbulletml/
 
-���f�B�A�n���h�����O��Simple DirectMedia Layer�𗘗p���Ă��܂��B
+メディアハンドリングにSimple DirectMedia Layerを利用しています。
  Simple DirectMedia Layer
  http://www.libsdl.org/
 
-BGM��SE�̏o�͂�SDL_mixer��Ogg Vorbis CODEC�𗘗p���Ă��܂��B
+BGMとSEの出力にSDL_mixerとOgg Vorbis CODECを利用しています。
  SDL_mixer 1.2
  http://www.libsdl.org/projects/SDL_mixer/
  Vorbis.com
  http://www.vorbis.com/
 
-D - porting��OpenGL, SDL, SDL_mixer�w�b�_�t�@�C���𗘗p���Ă��܂��B
+D - portingのOpenGL, SDL, SDL_mixerヘッダファイルを利用しています。
  D - porting
  http://shinh.skr.jp/d/porting.html
 
-�����������Mersenne Twister�𗘗p���Ă��܂��B
+乱数発生器にMersenne Twisterを利用しています。
  Mersenne Twister: A random number generator (since 1997/10)
  http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/mt.html
 
 
-�� �q�X�g��
+○ ヒストリ
 
 2005  3/14  ver. 0.1 alpha
-            �A���t�@�o�[�W����
+            アルファバージョン
 
 
-�� ���C�Z���X
+○ ライセンス
 
-Val & Rick��BSD�X�^�C�����C�Z���X�̂��Ɣz�z����܂��B
+Val & RickはBSDスタイルライセンスのもと配布されます。
 
 License
 -------
