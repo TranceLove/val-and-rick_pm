@@ -8,13 +8,15 @@ From the description found in val-and-rick's Debian package
 
 This is yet another piece of Kenta-Cho's bullet hell shumps. It's less known than others like noiz2sa or rRootage, yet it's the same enjoyable and exciting as ever.
 
-The source is taken from the repository for [Debian Trixia](https://packages.debian.org/trixie/val-and-rick), added some of the patches for Debian itself, as well as the changes seen from @Cebion done on [Gunroar](https://github.com/Cebion/gunroar_pm) and [Parsec47](https://github.com/Cebion/parsec47_pm/) to make it PortMaster compatible.
+The source is taken from the repository for [Debian Trixia](https://packages.debian.org/trixie/val-and-rick), added some of the patches for Debian itself, as well as the changes seen from [@Cebion](https://github.com/Cebion) done on [Gunroar](https://github.com/Cebion/gunroar_pm) and [Parsec47](https://github.com/Cebion/parsec47_pm/) to make it PortMaster compatible.
 
-(BindBC-SDL for SDL2)[https://github.com/BindBC/bindbc-sdl/tree/SDL2] is used for the SDL binding. It's licensed under the [Boost Software License](https://www.boost.org/LICENSE_1_0.txt).
+[BindBC-SDL for SDL2](https://github.com/BindBC/bindbc-sdl/tree/SDL2) is used for the SDL binding. It's licensed under the [Boost Software License](https://www.boost.org/LICENSE_1_0.txt).
 
 ## Build instructions
 
 You should be able to build it for x86_64 and arm64 (where I enjoy the game on a Raspberry Pi CM4).
+
+<img src="_images/PXL_20260620_085906504.MV.jpg" alt="val-and-rick on PSPi6 CM4">
 
 In a Debian Trixia container/machine, install these:
 
@@ -53,6 +55,6 @@ As well as the files required for PortMaster/host to pick up as a port.
 
 ### Thanks
 
-- @Cebion for the sources available for reference
-- @othermod for the [PSPi6](https://github.com/othermod/PSPi-Version-6) - really cool design where I can put my CM4 on the go
-- Kenta-cho for the game!
+- [@Cebion](https://github.com/Cebion) for the sources available for reference
+- [@othermod](https://github.com/othermod) for the [PSPi6](https://github.com/othermod/PSPi-Version-6) - really cool design where I can put my CM4 on the go
+- [Kenta-cho](https://www.asahi-net.or.jp/~cs8k-cyu/index.html) for the game!
